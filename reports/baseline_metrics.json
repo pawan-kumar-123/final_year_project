@@ -1,0 +1,48 @@
+{
+  "model_name": "TF-IDF + Logistic Regression (class_weight=balanced)",
+  "train_samples": 85305,
+  "test_samples": 21327,
+  "accuracy": 0.9976,
+  "macro_f1": 0.9884,
+  "weighted_f1": 0.9976,
+  "train_seconds": 1.83,
+  "test_inference_seconds": 0.1582,
+  "per_class": {
+    "negative": {
+      "precision": 1.0,
+      "recall": 0.9593,
+      "f1": 0.9793,
+      "support": 123
+    },
+    "neutral": {
+      "precision": 0.9992,
+      "recall": 0.9983,
+      "f1": 0.9987,
+      "support": 19258
+    },
+    "positive": {
+      "precision": 0.9817,
+      "recall": 0.9928,
+      "f1": 0.9872,
+      "support": 1946
+    }
+  },
+  "confusion_matrix": [
+    [
+      118,
+      2,
+      3
+    ],
+    [
+      0,
+      19225,
+      33
+    ],
+    [
+      0,
+      14,
+      1932
+    ]
+  ],
+  "model_path": "F:\\sem 7\\final project\\models\\baseline_tfidf_logreg.joblib"
+}

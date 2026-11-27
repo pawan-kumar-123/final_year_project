@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/*.parquet
+data/processed/*.csv
+models/
+*.pkl
+*.joblib

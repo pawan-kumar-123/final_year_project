@@ -1,0 +1,56 @@
+{
+  "model_name": "distilbert-base-uncased (fine-tuned, undersampled + class weights)",
+  "device": "cpu",
+  "neutral_cap": 2500,
+  "class_weights": [
+    4.0956,
+    0.7257,
+    0.7257
+  ],
+  "train_samples": 5443,
+  "val_samples": 8531,
+  "test_samples": 21327,
+  "accuracy": 0.9861,
+  "macro_f1": 0.921,
+  "weighted_f1": 0.9864,
+  "train_seconds": 1277.56,
+  "test_inference_seconds": 250.5419,
+  "per_class": {
+    "negative": {
+      "precision": 0.7405,
+      "recall": 0.9512,
+      "f1": 0.8327,
+      "support": 123
+    },
+    "neutral": {
+      "precision": 0.9982,
+      "recall": 0.9866,
+      "f1": 0.9923,
+      "support": 19258
+    },
+    "positive": {
+      "precision": 0.8965,
+      "recall": 0.9836,
+      "f1": 0.938,
+      "support": 1946
+    }
+  },
+  "confusion_matrix": [
+    [
+      117,
+      3,
+      3
+    ],
+    [
+      41,
+      18999,
+      218
+    ],
+    [
+      0,
+      32,
+      1914
+    ]
+  ],
+  "model_path": "F:\\sem 7\\final project\\models\\distilbert_sentiment"
+}

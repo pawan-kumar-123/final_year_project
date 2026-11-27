@@ -1,0 +1,13 @@
+pandas
+pyarrow
+scikit-learn
+joblib
+transformers
+datasets
+accelerate
+huggingface_hub
+torch
+fastapi
+uvicorn
+streamlit
+requests
