@@ -5,6 +5,8 @@ __pycache__/
 .DS_Store
 data/raw/*.parquet
 data/processed/*.csv
-models/
+/models
 *.pkl
 *.joblib
+models/distilbert_sentiment/model.safetensors
+models/distilbert_sentiment/training_args.bin

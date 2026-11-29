@@ -41,4 +41,5 @@ Or run the full Milestone 1 pipeline at once:
 
 ```powershell
 .\venv\Scripts\python.exe pipeline\run_milestone1.py
+.\venv\Scripts\streamlit.exe run app\streamlit_app.py
 ```

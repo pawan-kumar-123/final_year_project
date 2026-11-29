@@ -71,13 +71,27 @@ def main() -> None:
             return
 
         results = classifier(cleaned)[0]
-        scores_by_label = {item["label"].lower(): float(item["score"]) for item in results}
+        
+        # 1. Map the raw Hugging Face labels to our actual text labels
+        label_map = {
+            "LABEL_0": "negative",
+            "LABEL_1": "neutral",
+            "LABEL_2": "positive",
+        }
 
-        top_item = max(results, key=lambda item: item["score"])
-        top_label = top_item["label"].lower()
-        confidence_pct = float(top_item["score"]) * 100.0
+        scores_by_label = {}
+        for item in results:
+            raw_label = item["label"].upper()
+            # Translate LABEL_0/1/2 to 'negative'/'neutral'/'positive'
+            mapped_label = label_map.get(raw_label, raw_label).lower()
+            scores_by_label[mapped_label] = float(item["score"])
+
+        # 2. Find the highest score for the display
+        top_label = max(scores_by_label, key=scores_by_label.get)
+        confidence_pct = scores_by_label[top_label] * 100.0
 
         display_msg = f"**Predicted Sentiment:** {top_label.capitalize()} ({confidence_pct:.2f}% confidence)"
+        
         if top_label == "positive":
             st.success(display_msg)
         elif top_label == "neutral":
@@ -85,6 +99,7 @@ def main() -> None:
         else:
             st.error(display_msg)
 
+        # 3. Update the chart to use the new mapped labels
         st.subheader("Class Probability Scores")
         chart_df = pd.DataFrame(
             {
